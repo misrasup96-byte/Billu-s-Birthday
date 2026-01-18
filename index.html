@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday Billu 🎂</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      color: #333;
+      text-align: center;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      max-width: 400px;
+      width: 90%;
+    }
+
+    h1 {
+      color: #ff6f91;
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      color: #555;
+    }
+
+    #countdown {
+      font-size: 1.4em;
+      margin: 15px 0;
+      font-weight: bold;
+      color: #ff4d6d;
+    }
+
+    img {
+      width: 220px;
+      border-radius: 15px;
+      margin-top: 15px;
+    }
+
+    .footer {
+      margin-top: 15px;
+      font-size: 0.9em;
+      color: #777;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1 id="title">🎂 Billu’s Birthday 🎂</h1>
+    <h2 id="subtitle">Counting down to 20th January 💕</h2>
+
+    <div id="countdown"></div>
+
+    <img src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif" alt="Cute Cat GIF">
+
+    <div class="footer">
+      Made with ❤️ for a cat-loving lady
+    </div>
+  </div>
+
+  <script>
+    const birthday = new Date(new Date().getFullYear(), 0, 20, 0, 0, 0); // Jan = 0
+
+    function updateCountdown() {
+      const now = new Date();
+      let diff = birthday - now;
+
+      if (diff <= 0) {
+        document.getElementById("title").innerText = "🎉 Happy Birthday Billu! 🎉";
+        document.getElementById("subtitle").innerText = "May your day be as cute as cats 🐱💖";
+        document.getElementById("countdown").innerText = "🎂 It’s your special day! 🎂";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("countdown").innerText =
+        `${days}d ${hours}h ${minutes}m ${seconds}s to go 🎈`;
+    }
+
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+
+</body>
+</html>
